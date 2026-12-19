@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09111b">
+  <meta name="description" content="Forvia hakkında bilgi, hizmetler ve iletişim.">
+  <title>Hakkımızda — Forvia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" type="button" data-open-logo aria-label="Forvia logosunu büyüt">
+    <img class="brand-logo" src="forvia-logo.jpg" alt="">
+  </button>
+  <nav class="topnav" aria-label="Ana navigasyon">
+      <a class="nav-link" href="index.html">Ana Sayfa</a>
+      <a class="nav-link" href="plan.html">Planım</a>
+      <a class="nav-link" href="gelisim.html">Gelişim</a>
+      <a class="nav-link active" aria-current="page" href="hakkimizda.html">Hakkımızda</a>
+      <a class="nav-link" href="topluluk.html">Topluluk</a>
+  </nav>
+  <div class="topbar-note"><span class="status-dot"></span> İyi hissetmek, iyi beslenmekle başlar</div>
+</header>
+<main class="page-shell">
+<section class='page-intro'><p class='eyebrow'>FORVIA'YI TANI</p><h1>Hakkımızda</h1><p>Daha dengeli alışkanlıklar için Forvia'nın yaklaşımını keşfet.</p></section>
+
+<section class="panel about-panel" id="hakkimda" aria-labelledby="about-title">
+      <div class="about-heading">
+        <div class="about-title-group">
+          <div class="about-avatar" aria-hidden="true">F</div>
+          <div>
+            <p class="eyebrow section-eyebrow">FORVIA'NIN ARKASINDA</p>
+            <h2 id="about-title">Hakkımızda</h2>
+          </div>
+        </div>
+        <span class="about-tag">Sağlıklı yaşamı birlikte sürdürelim</span>
+      </div>
+      <div class="about-layout">
+        <div class="about-story">
+          <p class="about-lead">Kendine iyi bakmanın zorlu bir hedef değil; günlük küçük seçimlerden oluşan bir yol olduğunu biliyoruz.</p>
+          <p>Forvia; beslenmeni takip ederken baskı hissetmeden, dengeli ve sürdürülebilir alışkanlıklar geliştirmek için tasarlandı. Her kayıt, küçük bir farkındalık; her plan ve tamamlanan alışkanlık ise sana ait güzel bir ilerleme.</p>
+          <p>Bizim için amaç mükemmel olmak değil; kendini dinlemek, gelişimini görünür kılmak ve yol boyunca kendine nazik davranmaya devam etmek.</p>
+        </div>
+        <aside class="about-principles" aria-label="Forvia'nın yaklaşımı">
+          <div class="about-principle">
+            <span class="about-principle-icon" aria-hidden="true">◌</span>
+            <div><strong>Dengeli yaklaşım</strong><span>Zorlayıcı değil, sürdürülebilir</span></div>
+          </div>
+          <div class="about-principle">
+            <span class="about-principle-icon" aria-hidden="true">✦</span>
+            <div><strong>Küçük ilerlemeler</strong><span>Her günün ayrı bir değeri var</span></div>
+          </div>
+          <div class="about-principle">
+            <span class="about-principle-icon" aria-hidden="true">♡</span>
+            <div><strong>Kendine nazik ol</strong><span>İlerleme, şefkatle büyür</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+<section class="panel services-panel" id="hizmetler" aria-labelledby="services-title">
+      <div class="services-heading">
+        <div>
+          <p class="eyebrow section-eyebrow">FORVIA İLE GÜNLÜK YAŞAM</p>
+          <h2 id="services-title">Hizmetlerimiz</h2>
+        </div>
+        <p class="services-intro">Daha dengeli alışkanlıklar için ihtiyaç duyduğun araçlar tek yerde.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <span class="service-icon" aria-hidden="true">▤</span>
+          <h3>Beslenme günlüğü</h3>
+          <p>Öğünlerini ve besin değerlerini kaydet, günlük özetini kolayca takip et.</p>
+          <a href="index.html#gunluk">Günlüğe git <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-card">
+          <span class="service-icon" aria-hidden="true">⌁</span>
+          <h3>Kişisel kalori hesabı</h3>
+          <p>Bilgilerine göre tahmini günlük enerji ihtiyacını hesapla.</p>
+          <a href="index.html#hesaplayici">Hesaplayıcıya git <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-card">
+          <span class="service-icon" aria-hidden="true">▦</span>
+          <h3>Planlama ve alışkanlıklar</h3>
+          <p>Öğünlerini önceden planla, alışkanlıklarını takviminde işaretle.</p>
+          <a href="plan.html#haftalik-plan">Planını oluştur <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="service-card">
+          <span class="service-icon" aria-hidden="true">↗</span>
+          <h3>Gelişim ve motivasyon</h3>
+          <p>Haftalık gelişimini incele, küçük ilerlemelerini rozetlerle kutla.</p>
+          <a href="gelisim.html#gelisim-raporu">Gelişimini gör <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="services-disclaimer">Kalori hesabı bilgilendirme amaçlı tahmini bir rehberdir; kişisel sağlık veya beslenme danışmanlığı yerine geçmez.</p>
+    </section>
+
+<section class="panel contact-panel" id="iletisim" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <p class="eyebrow section-eyebrow">SORULARIN VE DÜŞÜNCELERİN İÇİN</p>
+        <h2 id="contact-title">İletişim</h2>
+        <p>Forvia hakkında soru, öneri veya geri bildirimini topluluk alanında paylaşabilir; kişisel takibin için hesabını oluşturabilirsin.</p>
+        <div class="contact-details" aria-label="İletişim bilgileri">
+          <div class="contact-detail">
+            <span class="contact-detail-icon" aria-hidden="true">☎</span>
+            <div><span class="contact-detail-label">Telefon</span><a href="tel:0555123456201">0555123456201</a></div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon" aria-hidden="true">✉</span>
+            <div><span class="contact-detail-label">E-posta</span><a href="mailto:foriva@gmail.com">foriva@gmail.com</a></div>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-icon" aria-hidden="true">⌖</span>
+            <div><span class="contact-detail-label">Adres</span><span class="contact-detail-value">Forvia Online · Türkiye<br>(fiziksel ziyaret adresi değildir)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-actions">
+        <a class="contact-link primary-contact-link" href="topluluk.html#sohbet">Topluluğa katıl <span aria-hidden="true">→</span></a>
+        <a class="contact-link" href="topluluk.html#uye-ol">Üyelik bilgilerine git <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+<footer class="footer"><button class="footer-logo-button" type="button" data-open-logo aria-label="Forvia logosunu büyüt"><img class="footer-logo" src="forvia-logo.jpg" alt=""></button><span class="footer-separator">·</span><span>Kendine iyi bak, iyi beslen.</span></footer>
+</main>
+<dialog class="logo-dialog" id="logo-dialog" aria-label="Forvia logosu">
+    <button class="logo-dialog-close" type="button" aria-label="Kapat">Kapat <span aria-hidden="true">×</span></button>
+    <img src="forvia-logo.jpg" alt="Forvia — Diyet ve sağlıklı yaşam">
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09111b">
+  <meta name="description" content="Beslenme ve alışkanlık gelişimini takip et.">
+  <title>Gelişimim — Forvia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" type="button" data-open-logo aria-label="Forvia logosunu büyüt">
+    <img class="brand-logo" src="forvia-logo.jpg" alt="">
+  </button>
+  <nav class="topnav" aria-label="Ana navigasyon">
+      <a class="nav-link" href="index.html">Ana Sayfa</a>
+      <a class="nav-link" href="plan.html">Planım</a>
+      <a class="nav-link active" aria-current="page" href="gelisim.html">Gelişim</a>
+      <a class="nav-link" href="hakkimizda.html">Hakkımızda</a>
+      <a class="nav-link" href="topluluk.html">Topluluk</a>
+  </nav>
+  <div class="topbar-note"><span class="status-dot"></span> İyi hissetmek, iyi beslenmekle başlar</div>
+</header>
+<main class="page-shell">
+<section class='page-intro'><p class='eyebrow'>KÜÇÜK ADIMLAR, GÜZEL BAŞARILAR</p><h1>Gelişimim</h1><p>İlerlemeni gör, istikrarlı adımlarını kutla.</p></section>
+
+<section class="panel progress-report" id="gelisim-raporu" aria-labelledby="progress-report-title">
+      <div class="report-heading">
+        <div class="report-title-group">
+          <div class="report-icon" aria-hidden="true">↗</div>
+          <div>
+            <p class="eyebrow section-eyebrow">KÜÇÜK ADIMLARIN, BÜYÜK DEĞİŞİMİN</p>
+            <h2 id="progress-report-title">Son 7 gün gelişim raporu</h2>
+          </div>
+        </div>
+        <span class="report-range" id="report-range"></span>
+      </div>
+      <div class="report-stats">
+        <article class="report-stat">
+          <span class="report-stat-label">GÜNLÜK ORTALAMA</span>
+          <strong id="report-average-calories">—</strong>
+          <span class="report-stat-foot">kcal · kayıt girilen günlerde</span>
+        </article>
+        <article class="report-stat">
+          <span class="report-stat-label">ÖĞÜN KAYDI</span>
+          <strong id="report-logged-days">0 / 7</strong>
+          <span class="report-stat-foot">günde kayıt oluşturdun</span>
+        </article>
+        <article class="report-stat">
+          <span class="report-stat-label">ALIŞKANLIKLAR</span>
+          <strong id="report-habit-total">0 / 21</strong>
+          <span class="report-stat-foot">tamamlanan işaretleme</span>
+        </article>
+      </div>
+      <div class="report-chart-heading">
+        <h3>Günlük özet</h3>
+        <span><i class="report-legend-dot"></i> Alınan kalori <i class="report-legend-target"></i> Günlük hedef</span>
+      </div>
+      <div class="report-chart" id="report-chart" aria-label="Son 7 günün kalori ve alışkanlık özeti"></div>
+      <p class="report-empty-state" id="report-empty-state" hidden>Henüz rapora yansıyacak veri yok. Öğünlerini kaydet veya takvimindeki alışkanlıkları işaretle.</p>
+      <p class="report-note">Rapor, kaydettiğin öğün ve alışkanlıklara göre hazırlanır. Kayıt olmayan günler sıfır olarak değerlendirilmez.</p>
+    </section>
+
+<section class="panel achievements-panel" id="basarilar" aria-labelledby="achievement-title">
+      <div class="achievement-heading">
+        <div>
+          <p class="eyebrow section-eyebrow">KÜÇÜK ADIMLAR, GÜZEL BAŞARILAR</p>
+          <h2 id="achievement-title">Rozetlerim</h2>
+          <p class="achievement-intro">Öğünlerini, alışkanlıklarını ve planlarını takip ettikçe rozet kazan.</p>
+        </div>
+        <span class="achievement-count" id="achievement-count">0 / 12 rozet</span>
+      </div>
+      <div class="achievement-grid" id="achievement-grid" aria-live="polite"></div>
+      <p class="achievement-feedback" id="achievement-feedback" role="status" hidden></p>
+    </section>
+<footer class="footer"><button class="footer-logo-button" type="button" data-open-logo aria-label="Forvia logosunu büyüt"><img class="footer-logo" src="forvia-logo.jpg" alt=""></button><span class="footer-separator">·</span><span>Kendine iyi bak, iyi beslen.</span></footer>
+</main>
+<dialog class="logo-dialog" id="logo-dialog" aria-label="Forvia logosu">
+    <button class="logo-dialog-close" type="button" aria-label="Kapat">Kapat <span aria-hidden="true">×</span></button>
+    <img src="forvia-logo.jpg" alt="Forvia — Diyet ve sağlıklı yaşam">
+  </dialog>
+</body>
+</html>

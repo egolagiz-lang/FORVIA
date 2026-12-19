@@ -59,6 +59,11 @@ const plannerFeedback = document.querySelector("#planner-feedback");
 const achievementGrid = document.querySelector("#achievement-grid");
 const achievementCount = document.querySelector("#achievement-count");
 const achievementFeedback = document.querySelector("#achievement-feedback");
+
+function listen(element, eventName, handler) {
+  if (element) element.addEventListener(eventName, handler);
+}
+
 let authMode = "signup";
 let localAuthMode = false;
 const foodCatalog = [
@@ -228,7 +233,7 @@ function loadHabitRecords() {
       )]));
   } catch (error) {
     console.error("Takvim kayıtları okunamadı:", error);
-    calendarFeedback.textContent = "Önceki takvim kayıtları yüklenemedi.";
+    if (calendarFeedback) calendarFeedback.textContent = "Önceki takvim kayıtları yüklenemedi.";
     return {};
   }
 }
@@ -253,8 +258,10 @@ function loadEarnedAchievements() {
     return new Set(saved.filter((id) => typeof id === "string" && knownIds.has(id)));
   } catch (error) {
     console.error("Kazanılan rozetler okunamadı:", error);
-    achievementFeedback.textContent = "Önceki rozet kayıtları yüklenemedi.";
-    achievementFeedback.hidden = false;
+    if (achievementFeedback) {
+      achievementFeedback.textContent = "Önceki rozet kayıtları yüklenemedi.";
+      achievementFeedback.hidden = false;
+    }
     return new Set();
   }
 }
@@ -262,13 +269,17 @@ function loadEarnedAchievements() {
 function saveEarnedAchievements() {
   try {
     localStorage.setItem(ACHIEVEMENT_KEY, JSON.stringify(Array.from(earnedAchievementIds)));
-    achievementFeedback.textContent = "";
-    achievementFeedback.hidden = true;
+    if (achievementFeedback) {
+      achievementFeedback.textContent = "";
+      achievementFeedback.hidden = true;
+    }
     return true;
   } catch (error) {
     console.error("Kazanılan rozetler kaydedilemedi:", error);
-    achievementFeedback.textContent = "Rozetlerin tarayıcıya kaydedilemedi. Depolama alanını kontrol et.";
-    achievementFeedback.hidden = false;
+    if (achievementFeedback) {
+      achievementFeedback.textContent = "Rozetlerin tarayıcıya kaydedilemedi. Depolama alanını kontrol et.";
+      achievementFeedback.hidden = false;
+    }
     return false;
   }
 }
@@ -285,7 +296,7 @@ function loadMealPlans() {
       && item.ingredients.every((ingredient) => typeof ingredient === "string" && ingredient.trim()));
   } catch (error) {
     console.error("Haftalık plan kayıtları okunamadı:", error);
-    plannerFeedback.textContent = "Önceki öğün planı yüklenemedi.";
+    if (plannerFeedback) plannerFeedback.textContent = "Önceki öğün planı yüklenemedi.";
     return [];
   }
 }
@@ -367,6 +378,7 @@ function setProgress(selector, value, max) {
 }
 
 function renderFoods() {
+  if (!foodList) return;
   renderAchievements();
   const todaysFoods = foods.filter((food) => food.date === localDateKey());
   const totals = todaysFoods.reduce((sum, food) => ({
@@ -452,6 +464,7 @@ function renderAchievements() {
     }
   });
   if (earnedNewAchievement) saveEarnedAchievements();
+  if (!achievementGrid) return;
   achievementCount.textContent = `${earnedAchievementIds.size} / ${achievements.length} rozet`;
   achievementGrid.replaceChildren();
 
@@ -559,12 +572,13 @@ function renderFoodCatalogOptions() {
 
 function initializeFoodCatalog() {
   renderFoodCatalogOptions();
-  foodCategorySelect.addEventListener("change", renderFoodCatalogOptions);
-  foodNameInput.addEventListener("input", updateFoodNutritionFromCatalog);
-  foodQuantityInput.addEventListener("input", updateFoodNutritionFromCatalog);
+  listen(foodCategorySelect, "change", renderFoodCatalogOptions);
+  listen(foodNameInput, "input", updateFoodNutritionFromCatalog);
+  listen(foodQuantityInput, "input", updateFoodNutritionFromCatalog);
 }
 
 function renderHabitCalendar() {
+  if (!calendarGrid) return;
   const year = viewedCalendarMonth.getFullYear();
   const month = viewedCalendarMonth.getMonth();
   const firstDay = new Date(year, month, 1);
@@ -671,6 +685,7 @@ function renderSelectedDayHabits() {
 }
 
 function renderProgressReport() {
+  if (!document.querySelector("#report-chart")) return;
   const today = new Date();
   const days = [];
 
@@ -740,6 +755,7 @@ function renderProgressReport() {
 }
 
 function renderWeeklyPlanner() {
+  if (!plannedMealsList) return;
   renderAchievements();
   const dates = getPlannerWeekDates();
   const weekKey = localDateKey(plannerWeekStart);
@@ -1119,7 +1135,7 @@ function escapeHtml(value) {
   })[character]);
 }
 
-foodForm.addEventListener("submit", (event) => {
+listen(foodForm, "submit", (event) => {
   event.preventDefault();
   if (!foodForm.reportValidity()) return;
 
@@ -1146,7 +1162,7 @@ foodForm.addEventListener("submit", (event) => {
   document.querySelector("#food-name").focus();
 });
 
-foodList.addEventListener("click", (event) => {
+listen(foodList, "click", (event) => {
   const button = event.target.closest("[data-remove]");
   if (!button) return;
   foods = foods.filter((food) => food.id !== button.dataset.remove);
@@ -1154,7 +1170,7 @@ foodList.addEventListener("click", (event) => {
   renderFoods();
 });
 
-calendarGrid.addEventListener("click", (event) => {
+listen(calendarGrid, "click", (event) => {
   const dayButton = event.target.closest("[data-calendar-date]");
   if (!dayButton) return;
   selectedHabitDate = new Date(`${dayButton.dataset.calendarDate}T12:00:00`);
@@ -1163,7 +1179,7 @@ calendarGrid.addEventListener("click", (event) => {
   renderHabitCalendar();
 });
 
-habitList.addEventListener("click", (event) => {
+listen(habitList, "click", (event) => {
   const habitButton = event.target.closest("[data-habit-id]");
   if (!habitButton) return;
   const dateKey = localDateKey(selectedHabitDate);
@@ -1183,28 +1199,28 @@ habitList.addEventListener("click", (event) => {
   renderHabitCalendar();
 });
 
-document.querySelector("#calendar-previous").addEventListener("click", () => {
+listen(document.querySelector("#calendar-previous"), "click", () => {
   viewedCalendarMonth = new Date(viewedCalendarMonth.getFullYear(), viewedCalendarMonth.getMonth() - 1, 1);
   selectedHabitDate = new Date(viewedCalendarMonth.getFullYear(), viewedCalendarMonth.getMonth(), 1, 12);
   calendarFeedback.textContent = "";
   renderHabitCalendar();
 });
 
-document.querySelector("#calendar-next").addEventListener("click", () => {
+listen(document.querySelector("#calendar-next"), "click", () => {
   viewedCalendarMonth = new Date(viewedCalendarMonth.getFullYear(), viewedCalendarMonth.getMonth() + 1, 1);
   selectedHabitDate = new Date(viewedCalendarMonth.getFullYear(), viewedCalendarMonth.getMonth(), 1, 12);
   calendarFeedback.textContent = "";
   renderHabitCalendar();
 });
 
-document.querySelector("#calendar-today").addEventListener("click", () => {
+listen(document.querySelector("#calendar-today"), "click", () => {
   selectedHabitDate = new Date();
   viewedCalendarMonth = new Date(selectedHabitDate.getFullYear(), selectedHabitDate.getMonth(), 1);
   calendarFeedback.textContent = "";
   renderHabitCalendar();
 });
 
-calendarDatePicker.addEventListener("change", () => {
+listen(calendarDatePicker, "change", () => {
   if (!calendarDatePicker.value) return;
   selectedHabitDate = new Date(`${calendarDatePicker.value}T12:00:00`);
   viewedCalendarMonth = new Date(selectedHabitDate.getFullYear(), selectedHabitDate.getMonth(), 1);
@@ -1212,7 +1228,7 @@ calendarDatePicker.addEventListener("change", () => {
   renderHabitCalendar();
 });
 
-mealPlanForm.addEventListener("submit", (event) => {
+listen(mealPlanForm, "submit", (event) => {
   event.preventDefault();
   if (!mealPlanForm.reportValidity()) return;
 
@@ -1243,7 +1259,7 @@ mealPlanForm.addEventListener("submit", (event) => {
   mealPlanDishInput.focus();
 });
 
-plannedMealsList.addEventListener("click", (event) => {
+listen(plannedMealsList, "click", (event) => {
   const button = event.target.closest("[data-remove-plan]");
   if (!button) return;
   mealPlans = mealPlans.filter((item) => item.id !== button.dataset.removePlan);
@@ -1251,7 +1267,7 @@ plannedMealsList.addEventListener("click", (event) => {
   renderWeeklyPlanner();
 });
 
-shoppingList.addEventListener("change", (event) => {
+listen(shoppingList, "change", (event) => {
   const checkbox = event.target.closest("[data-shopping-key]");
   if (!checkbox) return;
   if (checkbox.checked) {
@@ -1263,38 +1279,38 @@ shoppingList.addEventListener("change", (event) => {
   renderWeeklyPlanner();
 });
 
-document.querySelector("#plan-previous-week").addEventListener("click", () => {
+listen(document.querySelector("#plan-previous-week"), "click", () => {
   plannerWeekStart.setDate(plannerWeekStart.getDate() - 7);
   plannerFeedback.textContent = "";
   renderWeeklyPlanner();
 });
 
-document.querySelector("#plan-next-week").addEventListener("click", () => {
+listen(document.querySelector("#plan-next-week"), "click", () => {
   plannerWeekStart.setDate(plannerWeekStart.getDate() + 7);
   plannerFeedback.textContent = "";
   renderWeeklyPlanner();
 });
 
-document.querySelector("#plan-current-week").addEventListener("click", () => {
+listen(document.querySelector("#plan-current-week"), "click", () => {
   plannerWeekStart = getWeekStart(new Date());
   plannerFeedback.textContent = "";
   renderWeeklyPlanner();
 });
 
 document.querySelectorAll("[data-auth-mode]").forEach((button) => {
-  button.addEventListener("click", () => setAuthMode(button.dataset.authMode));
+  listen(button, "click", () => setAuthMode(button.dataset.authMode));
 });
 
 document.querySelectorAll("[data-open-logo]").forEach((button) => {
-  button.addEventListener("click", () => logoDialog.showModal());
+  listen(button, "click", () => logoDialog.showModal());
 });
 
-document.querySelector(".logo-dialog-close").addEventListener("click", () => logoDialog.close());
-logoDialog.addEventListener("click", (event) => {
+listen(document.querySelector(".logo-dialog-close"), "click", () => logoDialog.close());
+listen(logoDialog, "click", (event) => {
   if (event.target === logoDialog) logoDialog.close();
 });
 
-authAtButton.addEventListener("click", () => {
+listen(authAtButton, "click", () => {
   if (authEmailInput.value.includes("@")) {
     authEmailInput.focus();
     return;
@@ -1304,7 +1320,7 @@ authAtButton.addEventListener("click", () => {
   authEmailInput.dispatchEvent(new Event("input", { bubbles: true }));
 });
 
-authForm.addEventListener("submit", async (event) => {
+listen(authForm, "submit", async (event) => {
   event.preventDefault();
   if ((!supabaseClient && !localAuthMode) || !authForm.reportValidity()) return;
 
@@ -1391,7 +1407,7 @@ authForm.addEventListener("submit", async (event) => {
   }
 });
 
-document.querySelector("#auth-signout").addEventListener("click", async () => {
+listen(document.querySelector("#auth-signout"), "click", async () => {
   if (localAuthMode) {
     setLocalAuthSession(null);
     authFormView.hidden = false;
@@ -1418,7 +1434,7 @@ document.querySelector("#auth-signout").addEventListener("click", async () => {
   }
 });
 
-chatForm.addEventListener("submit", async (event) => {
+listen(chatForm, "submit", async (event) => {
   event.preventDefault();
   if ((!supabaseClient && !isLocalDemoMode) || !chatForm.reportValidity()) return;
 
@@ -1470,7 +1486,7 @@ chatForm.addEventListener("submit", async (event) => {
   }
 });
 
-calculatorForm.addEventListener("submit", (event) => {
+listen(calculatorForm, "submit", (event) => {
   event.preventDefault();
   if (!calculatorForm.reportValidity()) return;
 
@@ -1499,27 +1515,37 @@ calculatorForm.addEventListener("submit", (event) => {
   renderFoods();
 });
 
-document.querySelector("#today-label").textContent = new Intl.DateTimeFormat("tr-TR", {
-  day: "numeric", month: "long", weekday: "long"
-}).format(new Date());
-let previousMotivation = "";
-try {
-  previousMotivation = localStorage.getItem(MOTIVATION_KEY) || "";
-} catch (error) {
-  console.error("Önceki motivasyon mesajı okunamadı:", error);
-}
-const newMotivations = dailyMotivations.filter((message) => message !== previousMotivation);
-const motivation = newMotivations[Math.floor(Math.random() * newMotivations.length)] || dailyMotivations[0];
-document.querySelector("#daily-motivation").textContent = motivation;
-try {
-  localStorage.setItem(MOTIVATION_KEY, motivation);
-} catch (error) {
-  console.error("Motivasyon mesajı kaydedilemedi:", error);
+const todayLabel = document.querySelector("#today-label");
+if (todayLabel) {
+  todayLabel.textContent = new Intl.DateTimeFormat("tr-TR", {
+    day: "numeric", month: "long", weekday: "long"
+  }).format(new Date());
 }
 
-renderFoods();
-renderHabitCalendar();
-initializeFoodCatalog();
-renderWeeklyPlanner();
-initializeChat();
-initializeAuth();
+if (document.querySelector("#daily-motivation")) {
+  let previousMotivation = "";
+  try {
+    previousMotivation = localStorage.getItem(MOTIVATION_KEY) || "";
+  } catch (error) {
+    console.error("Önceki motivasyon mesajı okunamadı:", error);
+  }
+  const newMotivations = dailyMotivations.filter((message) => message !== previousMotivation);
+  const motivation = newMotivations[Math.floor(Math.random() * newMotivations.length)] || dailyMotivations[0];
+  document.querySelector("#daily-motivation").textContent = motivation;
+  try {
+    localStorage.setItem(MOTIVATION_KEY, motivation);
+  } catch (error) {
+    console.error("Motivasyon mesajı kaydedilemedi:", error);
+  }
+}
+
+if (foodList) {
+  renderFoods();
+  initializeFoodCatalog();
+}
+if (calendarGrid) renderHabitCalendar();
+if (plannedMealsList) renderWeeklyPlanner();
+if (document.querySelector("#report-chart")) renderProgressReport();
+if (achievementGrid) renderAchievements();
+if (chatForm) initializeChat();
+if (authForm) initializeAuth();

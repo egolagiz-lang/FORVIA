@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09111b">
+  <meta name="description" content="Forvia hesabına giriş yap ve topluluğa katıl.">
+  <title>Topluluk — Forvia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" type="button" data-open-logo aria-label="Forvia logosunu büyüt">
+    <img class="brand-logo" src="forvia-logo.jpg" alt="">
+  </button>
+  <nav class="topnav" aria-label="Ana navigasyon">
+      <a class="nav-link" href="index.html">Ana Sayfa</a>
+      <a class="nav-link" href="plan.html">Planım</a>
+      <a class="nav-link" href="gelisim.html">Gelişim</a>
+      <a class="nav-link" href="hakkimizda.html">Hakkımızda</a>
+      <a class="nav-link active" aria-current="page" href="topluluk.html">Topluluk</a>
+  </nav>
+  <div class="topbar-note"><span class="status-dot"></span> İyi hissetmek, iyi beslenmekle başlar</div>
+</header>
+<main class="page-shell">
+<section class='page-intro'><p class='eyebrow'>BİRLİKTE DAHA GÜÇLÜYÜZ</p><h1>Topluluk</h1><p>Hesabını oluştur, deneyimini paylaş ve birbirimize destek olalım.</p></section>
+
+<section class="panel auth-panel" id="uye-ol" aria-labelledby="auth-title">
+      <div class="auth-heading">
+        <div class="auth-title-group">
+          <div class="auth-icon" aria-hidden="true">♙</div>
+          <div>
+            <p class="eyebrow section-eyebrow">KİŞİSEL TAKİBİN</p>
+            <h2 id="auth-title">Kendi hesabını oluştur</h2>
+          </div>
+        </div>
+        <span class="auth-status" id="auth-status" role="status">Kurulum gerekiyor</span>
+      </div>
+      <p class="auth-intro">Beslenme takibini hesabınla sürdür. E-posta adresinle kaydolabilir veya mevcut hesabına giriş yapabilirsin.</p>
+      <div class="auth-form-view" id="auth-form-view">
+        <div class="auth-tabs" role="group" aria-label="Hesap işlemi">
+          <button class="auth-tab active" type="button" data-auth-mode="signup" aria-pressed="true">Kayıt ol</button>
+          <button class="auth-tab" type="button" data-auth-mode="login" aria-pressed="false">Giriş yap</button>
+        </div>
+        <form id="auth-form">
+          <div class="auth-fields">
+            <div class="form-field auth-name-field" id="auth-name-field">
+              <label for="auth-name">Adın</label>
+              <input id="auth-name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="Örn. Esra" required disabled>
+            </div>
+            <div class="form-field">
+              <label for="auth-email">E-posta</label>
+              <div class="auth-email-input">
+                <input id="auth-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ornek@mail.com" required disabled>
+                <button class="auth-at-button" id="auth-at-button" type="button" aria-label="E-posta adresine @ ekle" disabled>@</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="auth-password">Şifre</label>
+              <input id="auth-password" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="En az 8 karakter" required disabled>
+            </div>
+            <button class="auth-submit" id="auth-submit" type="submit" disabled><span id="auth-submit-label">Ücretsiz kayıt ol</span> <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+      <div class="auth-account-view" id="auth-account-view" hidden>
+        <p class="auth-signed-in">Merhaba, <strong id="auth-account-name"></strong>. Hesabınla giriş yaptın.</p>
+        <button class="auth-signout" id="auth-signout" type="button">Çıkış yap</button>
+      </div>
+      <p class="auth-feedback" id="auth-feedback" aria-live="polite">Üyelik için önce Supabase proje ayarları eklenmeli.</p>
+      <p class="auth-privacy">Supabase yapılandırıldığında şifren güvenli biçimde Supabase Auth üzerinden işlenir; bu sitede saklanmaz.</p>
+    </section>
+
+<section class="panel community-panel" id="sohbet" aria-labelledby="community-title">
+      <div class="community-heading">
+        <div class="community-title-group">
+          <div class="community-icon" aria-hidden="true">☏</div>
+          <div>
+            <p class="eyebrow section-eyebrow">FORVIA TOPLULUĞU</p>
+            <h2 id="community-title">Birlikte daha güçlüyüz</h2>
+          </div>
+        </div>
+        <span class="chat-status" id="chat-status" role="status"><span class="chat-status-dot"></span> Ayar gerekiyor</span>
+      </div>
+      <p class="community-intro">Birbirine destek olan güzel bir topluluk olalım. Selam ver, deneyimini paylaş, birbirimize ilham olalım.</p>
+      <div class="chat-privacy-note"><span aria-hidden="true">ⓘ</span><span id="chat-privacy-copy">Sohbet ön izleme modundadır.</span></div>
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+        <div class="chat-empty-state" id="chat-empty-state">Sohbet mesajları yükleniyor...</div>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <div class="chat-inputs">
+          <div class="form-field chat-nickname-field">
+            <label for="chat-nickname">Takma adın</label>
+            <input id="chat-nickname" name="nickname" type="text" maxlength="24" placeholder="Örn. YeşilFiliz" required>
+          </div>
+          <div class="form-field chat-message-field">
+            <label for="chat-message">Mesajın</label>
+            <textarea id="chat-message" name="message" rows="2" maxlength="500" placeholder="Güzel bir şey paylaş..." required></textarea>
+          </div>
+          <button class="chat-send-button" id="chat-send-button" type="submit" disabled>Gönder <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="chat-feedback" id="chat-feedback" aria-live="polite"></p>
+      </form>
+    </section>
+<footer class="footer"><button class="footer-logo-button" type="button" data-open-logo aria-label="Forvia logosunu büyüt"><img class="footer-logo" src="forvia-logo.jpg" alt=""></button><span class="footer-separator">·</span><span>Kendine iyi bak, iyi beslen.</span></footer>
+</main>
+<dialog class="logo-dialog" id="logo-dialog" aria-label="Forvia logosu">
+    <button class="logo-dialog-close" type="button" aria-label="Kapat">Kapat <span aria-hidden="true">×</span></button>
+    <img src="forvia-logo.jpg" alt="Forvia — Diyet ve sağlıklı yaşam">
+  </dialog>
+</body>
+</html>

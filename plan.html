@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09111b">
+  <meta name="description" content="Haftalık öğünlerini planla ve alışkanlıklarını takip et.">
+  <title>Planım — Forvia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="brand" type="button" data-open-logo aria-label="Forvia logosunu büyüt">
+    <img class="brand-logo" src="forvia-logo.jpg" alt="">
+  </button>
+  <nav class="topnav" aria-label="Ana navigasyon">
+      <a class="nav-link" href="index.html">Ana Sayfa</a>
+      <a class="nav-link active" aria-current="page" href="plan.html">Planım</a>
+      <a class="nav-link" href="gelisim.html">Gelişim</a>
+      <a class="nav-link" href="hakkimizda.html">Hakkımızda</a>
+      <a class="nav-link" href="topluluk.html">Topluluk</a>
+  </nav>
+  <div class="topbar-note"><span class="status-dot"></span> İyi hissetmek, iyi beslenmekle başlar</div>
+</header>
+<main class="page-shell">
+<section class='page-intro'><p class='eyebrow'>KENDİ RİTMİNDE İLERLE</p><h1>Planım</h1><p>Öğünlerini önceden planla, alışkanlıklarını gün gün takip et.</p></section>
+
+<section class="panel weekly-planner" id="haftalik-plan" aria-labelledby="weekly-plan-title">
+      <div class="weekly-planner-header">
+        <div class="planner-title-group">
+          <div class="planner-icon" aria-hidden="true">▤</div>
+          <div>
+            <p class="eyebrow section-eyebrow">ÖNCEDEN PLANLA</p>
+            <h2 id="weekly-plan-title">Haftalık öğün planı</h2>
+          </div>
+        </div>
+        <div class="planner-week-controls">
+          <button class="calendar-nav-button" id="plan-previous-week" type="button" aria-label="Önceki hafta">‹</button>
+          <button class="calendar-today-button" id="plan-current-week" type="button">Bu hafta</button>
+          <button class="calendar-nav-button" id="plan-next-week" type="button" aria-label="Sonraki hafta">›</button>
+        </div>
+      </div>
+      <p class="planner-intro">Öğünlerini planla; eklediğin malzemeler alışveriş listende otomatik toplansın.</p>
+      <div class="weekly-planner-layout">
+        <div class="weekly-menu-panel">
+          <div class="planner-subheading">
+            <h3>Öğün ekle</h3>
+            <span id="planner-week-label"></span>
+          </div>
+          <form id="meal-plan-form" class="meal-plan-form">
+            <div class="form-field">
+              <label for="plan-date">Gün</label>
+              <select id="plan-date" name="date" required></select>
+            </div>
+            <div class="form-field">
+              <label for="plan-meal">Öğün</label>
+              <select id="plan-meal" name="meal">
+                <option>Kahvaltı</option>
+                <option>Öğle yemeği</option>
+                <option>Akşam yemeği</option>
+                <option>Ara öğün</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="plan-dish">Yemek / tarif</label>
+              <input id="plan-dish" name="dish" type="text" maxlength="70" placeholder="Örn. Sebzeli omlet" required>
+            </div>
+            <div class="form-field ingredients-field">
+              <label for="plan-ingredients">Malzemeler <span>(virgülle ayır)</span></label>
+              <input id="plan-ingredients" name="ingredients" type="text" maxlength="240" placeholder="Yumurta, domates, ıspanak" required>
+            </div>
+            <button class="add-plan-button" type="submit">Plana ekle <span aria-hidden="true">＋</span></button>
+          </form>
+          <p class="planner-feedback" id="planner-feedback" aria-live="polite"></p>
+          <div class="planned-meals" id="planned-meals" aria-live="polite"></div>
+        </div>
+        <aside class="shopping-list-panel" aria-labelledby="shopping-list-title">
+          <div class="shopping-heading">
+            <div>
+              <p class="eyebrow section-eyebrow">HAFTAYA HAZIRLIK</p>
+              <h3 id="shopping-list-title">Alışveriş listesi</h3>
+            </div>
+            <span class="shopping-count" id="shopping-count">0 ürün</span>
+          </div>
+          <p class="shopping-intro">Öğün planındaki malzemeler burada listelenir.</p>
+          <div class="shopping-list" id="shopping-list" aria-live="polite"></div>
+          <p class="shopping-note">Listede aynı isimli malzemeler birleştirilir. Miktarları tarifine göre not edebilirsin.</p>
+        </aside>
+      </div>
+    </section>
+
+<section class="panel habit-calendar" id="program-takvimi" aria-labelledby="calendar-title">
+      <div class="habit-calendar-header">
+        <div class="calendar-heading-group">
+          <div class="calendar-icon" aria-hidden="true">▦</div>
+          <div>
+            <p class="eyebrow section-eyebrow">KENDİ RİTMİNDE İLERLE</p>
+            <h2 id="calendar-title">Alışkanlık takvimin</h2>
+          </div>
+        </div>
+        <div class="calendar-month-controls">
+          <button class="calendar-today-button" id="calendar-today" type="button">Bugün</button>
+          <input class="calendar-date-picker" id="calendar-date-picker" type="date" aria-label="Takvimde tarih seç" title="Yıl ve tarih seç">
+          <button class="calendar-nav-button" id="calendar-previous" type="button" aria-label="Önceki ay">‹</button>
+          <button class="calendar-nav-button" id="calendar-next" type="button" aria-label="Sonraki ay">›</button>
+        </div>
+      </div>
+      <p class="calendar-intro">Su takibini, hareketini ve öğün günlüğünü gün gün işaretle. Küçük adımlarını takviminde gör.</p>
+      <div class="habit-calendar-layout">
+        <div class="calendar-month-panel">
+          <div class="calendar-month-label" id="calendar-month-label"></div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
+          </div>
+          <div class="calendar-grid" id="calendar-grid" aria-label="Ay görünümü"></div>
+          <p class="calendar-month-summary" id="calendar-month-summary"></p>
+        </div>
+        <aside class="selected-day-panel" aria-labelledby="selected-day-title">
+          <div class="selected-day-heading">
+            <div>
+              <p class="eyebrow section-eyebrow">GÜNÜN PLANI</p>
+              <h3 id="selected-day-title"></h3>
+            </div>
+            <span class="habit-count" id="habit-count">0 / 3</span>
+          </div>
+          <div class="habit-progress-track"><div class="habit-progress-fill" id="habit-progress-fill"></div></div>
+          <div class="habit-list" id="habit-list"></div>
+          <p class="calendar-feedback" id="calendar-feedback" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+<footer class="footer"><button class="footer-logo-button" type="button" data-open-logo aria-label="Forvia logosunu büyüt"><img class="footer-logo" src="forvia-logo.jpg" alt=""></button><span class="footer-separator">·</span><span>Kendine iyi bak, iyi beslen.</span></footer>
+</main>
+<dialog class="logo-dialog" id="logo-dialog" aria-label="Forvia logosu">
+    <button class="logo-dialog-close" type="button" aria-label="Kapat">Kapat <span aria-hidden="true">×</span></button>
+    <img src="forvia-logo.jpg" alt="Forvia — Diyet ve sağlıklı yaşam">
+  </dialog>
+</body>
+</html>
